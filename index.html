@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- protótipo para avaliação: fora dos buscadores -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Museu do Zebu – Visita Virtual 360° | ABCZ</title>
+  <meta name="description" content="Visita virtual 360° ao Museu do Zebu Edílson Lamartine Mendes, no Parque Fernando Costa, em Uberaba (MG).">
+  <meta name="theme-color" content="#004e9a">
+  <meta property="og:title" content="Museu do Zebu – Visita Virtual 360°">
+  <meta property="og:description" content="Percorra em 360° os ambientes do Museu do Zebu Edílson Lamartine Mendes.">
+  <meta property="og:image" content="assets/img/og-portico.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/logo-abcz.svg" type="image/svg+xml">
+
+  <link rel="preload" href="assets/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="vendor/psv/core/index.css">
+  <link rel="stylesheet" href="vendor/psv/markers-plugin/index.css">
+  <link rel="stylesheet" href="vendor/psv/gallery-plugin/index.css">
+  <link rel="stylesheet" href="vendor/psv/virtual-tour-plugin/index.css">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three/three.module.min.js",
+      "@photo-sphere-viewer/core": "./vendor/psv/core/index.module.js",
+      "@photo-sphere-viewer/equirectangular-tiles-adapter": "./vendor/psv/equirectangular-tiles-adapter/index.module.js",
+      "@photo-sphere-viewer/virtual-tour-plugin": "./vendor/psv/virtual-tour-plugin/index.module.js",
+      "@photo-sphere-viewer/markers-plugin": "./vendor/psv/markers-plugin/index.module.js",
+      "@photo-sphere-viewer/gallery-plugin": "./vendor/psv/gallery-plugin/index.module.js",
+      "@photo-sphere-viewer/gyroscope-plugin": "./vendor/psv/gyroscope-plugin/index.module.js",
+      "@photo-sphere-viewer/stereo-plugin": "./vendor/psv/stereo-plugin/index.module.js"
+    }
+  }
+  </script>
+  <script type="module" src="js/app.js"></script>
+  <script defer src="js/page.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#visita">Pular para a visita 360°</a>
+
+  <!-- Barra superior azul -->
+  <div class="topbar">
+    <nav class="topbar__nav container" aria-label="Menu principal">
+      <a href="https://www.abcz.org.br/a-abcz/quem-somos">A ABCZ</a>
+      <a href="https://www.abcz.org.br/">Produtos e serviços</a>
+      <a href="https://www.abcz.org.br/">PMGZ</a>
+      <a href="https://www.abcz.org.br/">Notícias</a>
+      <a href="https://www.abcz.org.br/">Feiras e eventos</a>
+      <a href="https://www.abcz.org.br/">Serviços online</a>
+      <a href="https://www.abcz.org.br/">Fale conosco</a>
+    </nav>
+  </div>
+
+  <!-- Cabeçalho com logo central -->
+  <header class="header">
+    <div class="header__inner container">
+      <button class="header__burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="sidebar-menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="header__side header__side--left" aria-label="Destaques">
+        <a href="https://www.abcz.org.br/">Galeria ABCZ de Raçadores</a>
+        <span class="sep" aria-hidden="true"></span>
+        <a href="#visita" class="is-active">Museu do Zebu</a>
+      </nav>
+      <a class="header__logo" href="https://www.abcz.org.br/" aria-label="ABCZ – página inicial">
+        <img src="assets/img/logo-abcz.svg" alt="ABCZ" width="94" height="79">
+      </a>
+      <nav class="header__side header__side--right" aria-label="Eventos">
+        <a href="http://expozebu.com.br/">ExpoZebu</a>
+        <span class="sep" aria-hidden="true"></span>
+        <a href="https://expogenetica.com.br/">ExpoGenética</a>
+        <span class="sep" aria-hidden="true"></span>
+        <a href="https://www.abcz.org.br/expoleite">ExpoLeite</a>
+        <a class="header__search" href="https://www.abcz.org.br/" aria-label="Buscar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="10.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.5 14.5 5 19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </a>
+      </nav>
+      <img class="header__flag" src="assets/img/flag-pt.svg" alt="Português" width="24" height="17">
+    </div>
+  </header>
+
+  <div class="page container">
+    <!-- Menu lateral da seção A ABCZ -->
+    <aside class="sidebar" id="sidebar-menu">
+      <nav aria-label="A ABCZ">
+        <ul>
+          <li><a href="https://www.abcz.org.br/a-abcz/quem-somos">Quem somos</a></li>
+          <li><a href="https://www.abcz.org.br/">História</a></li>
+          <li><a href="https://www.abcz.org.br/">Diretoria</a></li>
+          <li><a href="https://www.abcz.org.br/">ABCZ Jovem</a></li>
+          <li><a href="https://www.abcz.org.br/">ABCZ Mulher</a></li>
+          <li><a href="https://zebu.org.br/">Zebu.org.br</a></li>
+          <li><a href="https://www.abcz.org.br/">Escritórios regionais</a></li>
+          <li><a href="https://www.abcz.org.br/">Parque Fernando Costa</a></li>
+          <li><a href="https://www.abcz.org.br/">Pecuária Brasileira</a></li>
+          <li><a href="https://www.abcz.org.br/">Raças Zebuínas</a></li>
+          <li><a href="https://www.abcz.org.br/">Seja um associado</a></li>
+          <li><a href="https://www.abcz.org.br/">Zebu do Bem</a></li>
+          <li><a href="https://www.braziliancattle.com.br">Brazilian Cattle</a></li>
+          <li><a href="#visita" class="is-active" aria-current="page">Museu do Zebu</a></li>
+          <li><a href="https://www.abcz.org.br/">Fazenda Experimental Orestes Prata Tibery Júnior</a></li>
+          <li><a href="https://www.abcz.org.br/">ABCZ TV</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="content" id="conteudo">
+      <nav class="breadcrumb" aria-label="Você está em">
+        <a href="https://www.abcz.org.br/">Início</a><span>/</span>
+        <a href="https://www.abcz.org.br/a-abcz/quem-somos">A ABCZ</a><span>/</span>
+        <span aria-current="page">Museu do Zebu</span>
+      </nav>
+      <h1>Museu do Zebu</h1>
+
+      <!-- Visita 360 -->
+      <section class="tour" id="visita" aria-labelledby="tour-title">
+        <div class="tour__head">
+          <div>
+            <p class="eyebrow">Visita virtual 360°</p>
+            <h2 id="tour-title">Percorra o Museu do Zebu sem sair de casa</h2>
+          </div>
+          <button class="btn btn--primary" data-fullscreen>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h6v2H6v4H4zm10 0h6v6h-2V6h-4zM4 14h2v4h4v2H4zm14 0h2v6h-6v-2h4z"/></svg>
+            Tela cheia
+          </button>
+        </div>
+
+        <div class="viewer-wrap">
+          <div id="viewer" class="viewer" role="application" aria-label="Visualizador 360° do Museu do Zebu"></div>
+        </div>
+
+        <div class="tour__now" aria-live="polite">
+          <h3 id="scene-title">Pórtico do Parque Fernando Costa</h3>
+          <p id="scene-desc">Entrada principal do Parque Fernando Costa, em Uberaba (MG), sede da ABCZ e palco da ExpoZebu. É aqui que começa a visita.</p>
+        </div>
+
+        <p class="tour__hint">
+          Arraste para olhar ao redor. Siga a <b><span class="dot dot--next"></span>seta vermelha</b> para avançar
+          (a <span class="dot dot--back"></span>cinza volta), toque no <b>ⓘ</b> para saber mais e use pinça,
+          duplo clique ou a rolagem para dar zoom.
+        </p>
+
+        <h3 class="tour__list-title">Ambientes da visita</h3>
+        <ol class="scene-grid">
+          <li><a href="#01-portico" data-scene-card="01-portico"><img src="panoramas/01-portico/thumb.jpg" alt="" loading="lazy" width="480" height="240"><span>Pórtico do Parque</span></a></li>
+          <li><a href="#02-placa" data-scene-card="02-placa"><img src="panoramas/02-placa/thumb.jpg" alt="" loading="lazy" width="480" height="240"><span>Acesso ao Museu</span></a></li>
+          <li><a href="#03-fachada" data-scene-card="03-fachada"><img src="panoramas/03-fachada/thumb.jpg" alt="" loading="lazy" width="480" height="240"><span>Fachada do Museu</span></a></li>
+          <li><a href="#04-recepcao" data-scene-card="04-recepcao"><img src="panoramas/04-recepcao/thumb.jpg" alt="" loading="lazy" width="480" height="240"><span>Recepção</span></a></li>
+          <li><a href="#05-base-genetica" data-scene-card="05-base-genetica"><img src="panoramas/05-base-genetica/thumb.jpg" alt="" loading="lazy" width="480" height="240"><span>O Início da Base Genética</span></a></li>
+          <li><a href="#06-visionarios" data-scene-card="06-visionarios"><img src="panoramas/06-visionarios/thumb.jpg" alt="" loading="lazy" width="480" height="240"><span>Os Visionários</span></a></li>
+          <li><a href="#07-linha-do-tempo-1" data-scene-card="07-linha-do-tempo-1"><img src="panoramas/07-linha-do-tempo-1/thumb.jpg" alt="" loading="lazy" width="480" height="240"><span>Linha do Tempo · 1</span></a></li>
+          <li><a href="#07-linha-do-tempo-2" data-scene-card="07-linha-do-tempo-2"><img src="panoramas/07-linha-do-tempo-2/thumb.jpg" alt="" loading="lazy" width="480" height="240"><span>Linha do Tempo · 2</span></a></li>
+          <li><a href="#08-mascates" data-scene-card="08-mascates"><img src="panoramas/08-mascates/thumb.jpg" alt="" loading="lazy" width="480" height="240"><span>Os Mascates</span></a></li>
+          <li><a href="#09-dono-do-olho-1" data-scene-card="09-dono-do-olho-1"><img src="panoramas/09-dono-do-olho-1/thumb.jpg" alt="" loading="lazy" width="480" height="240"><span>O Dono do Olho · 1</span></a></li>
+          <li><a href="#09-dono-do-olho-2" data-scene-card="09-dono-do-olho-2"><img src="panoramas/09-dono-do-olho-2/thumb.jpg" alt="" loading="lazy" width="480" height="240"><span>O Dono do Olho · 2</span></a></li>
+          <li><a href="#09-dono-do-olho-3" data-scene-card="09-dono-do-olho-3"><img src="panoramas/09-dono-do-olho-3/thumb.jpg" alt="" loading="lazy" width="480" height="240"><span>O Dono do Olho · 3</span></a></li>
+          <li><a href="#10-geoparque-1" data-scene-card="10-geoparque-1"><img src="panoramas/10-geoparque-1/thumb.jpg" alt="" loading="lazy" width="480" height="240"><span>Geoparque · 1</span></a></li>
+          <li><a href="#10-geoparque-2" data-scene-card="10-geoparque-2"><img src="panoramas/10-geoparque-2/thumb.jpg" alt="" loading="lazy" width="480" height="240"><span>Geoparque · 2</span></a></li>
+        </ol>
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="footer__inner container">
+      <img class="footer__logo" src="assets/img/logo-abcz.svg" alt="ABCZ" width="94" height="79" loading="lazy">
+      <div class="footer__info">
+        <p><a href="https://www.google.com/maps/search/?api=1&query=Pra%C3%A7a+Vicentino+Rodrigues+da+Cunha+110+Uberaba" target="_blank" rel="noopener">Praça Vicentino Rodrigues da Cunha, 110, Bloco 1, Bairro São Benedito, 38022-330, Uberaba/MG</a></p>
+        <p><strong>Telefone: <a href="tel:+553433193900">+55 (34) 3319-3900</a></strong></p>
+      </div>
+      <ul class="footer__social" aria-label="Redes sociais da ABCZ">
+        <li><a href="https://www.facebook.com/abcz.pmgz" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-1.6 19.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 12 2"/></svg></a></li>
+        <li><a href="https://twitter.com/abcz_pmgz" aria-label="X (Twitter)" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path fill="#f2f1ec" d="M7.5 7h2.6l2.2 3 2.6-3h1.2l-3.3 3.8L16.6 17H14l-2.4-3.2L8.9 17H7.7l3.4-4z"/></svg></a></li>
+        <li><a href="https://www.instagram.com/abcz.pmgz" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg></a></li>
+        <li><a href="https://www.youtube.com/channel/UCc6FZb7ZgKhH6toZWgXXyMw" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><rect x="6.5" y="8" width="11" height="8" rx="2.2" fill="#f2f1ec"/><path d="m10.8 10.2 3 1.8-3 1.8z" fill="currentColor"/></svg></a></li>
+      </ul>
+    </div>
+    <p class="footer__credit container">Visita virtual 360° · protótipo para avaliação</p>
+  </footer>
+
+  <button class="to-top" aria-label="Voltar ao topo">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+</body>
+</html>

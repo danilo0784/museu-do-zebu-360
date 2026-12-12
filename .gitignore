@@ -1,0 +1,8 @@
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Originais pesados (ficam fora do repositório, em ../museu-do-zebu-360-fontes)
+*.tif
+*.tiff
+*.psd
