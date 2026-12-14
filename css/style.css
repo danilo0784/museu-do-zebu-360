@@ -247,7 +247,7 @@ h1 { font-size: 30px; line-height: 1.2; margin: 6px 0 30px; color: var(--ink); f
 .info-card__text { margin: 0; font-size: 14px; line-height: 1.5; color: #333; }
 .info-card__close {
   position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border: 0; border-radius: 50%; cursor: pointer;
-  background: rgba(0, 0, 0, 0.06); color: #444; font-size: 20px; line-height: 1; display: grid; place-items: center; padding-bottom: 2px;
+  background: rgba(0, 0, 0, 0.06); color: #444; display: grid; place-items: center;
 }
 .info-card__close:hover { background: var(--red); color: #fff; }
 
@@ -350,10 +350,18 @@ h1 { font-size: 30px; line-height: 1.2; margin: 6px 0 30px; color: var(--ink); f
 @keyframes hud-pulse { 50% { opacity: 0.55; } }
 .tour-hud__nav {
   flex: none; width: 34px; height: 34px; border-radius: 50%; border: 0; cursor: pointer; font-size: 24px; line-height: 1;
-  background: rgba(255, 255, 255, 0.14); color: #fff; display: grid; place-items: center; padding-bottom: 3px;
+  background: rgba(255, 255, 255, 0.14); color: #fff; display: grid; place-items: center;
   transition: background 0.2s;
 }
 .tour-hud__nav:hover { background: var(--red); }
+
+/* Botões redondos: sem o espaçamento interno padrão do navegador, que os deixava ovais */
+.header__search, .to-top, .hotspot, .tour-hud__nav, .info-card__close, .tour-map__close, .tour-map-toggle {
+  box-sizing: border-box; padding: 0; aspect-ratio: 1; flex: none;
+}
+.tour-hud__nav svg { width: 20px; height: 20px; }
+.info-card__close svg { width: 15px; height: 15px; }
+.tour-map__close svg { width: 17px; height: 17px; }
 
 /* Mapa do percurso */
 .tour-map {
@@ -367,7 +375,7 @@ h1 { font-size: 30px; line-height: 1.2; margin: 6px 0 30px; color: var(--ink); f
   display: flex; justify-content: space-between; align-items: center; padding: 8px 10px 8px 14px;
   background: var(--blue); color: #fff; font-size: 12.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em;
 }
-.tour-map__close { border: 0; background: none; color: #fff; font-size: 22px; line-height: 1; cursor: pointer; width: 28px; height: 28px; border-radius: 50%; }
+.tour-map__close { border: 0; background: none; color: #fff; cursor: pointer; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; }
 .tour-map__close:hover { background: rgba(255, 255, 255, 0.2); }
 .tour-map__svg { display: block; width: 100%; height: auto; padding: 6px; }
 .tour-map__note { margin: 0; padding: 0 12px 8px; font-size: 10.5px; color: #777; font-style: italic; }

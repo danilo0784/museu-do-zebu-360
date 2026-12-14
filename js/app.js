@@ -18,6 +18,9 @@ const escapeHtml = (s) =>
 const CAN_HOVER = window.matchMedia('(hover: hover)').matches;
 
 const ICON = {
+  close: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>',
+  prev: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>',
+  next: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>',
   info: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><rect x="10.6" y="10" width="2.8" height="8" rx="1.2" fill="#fff"/><circle cx="12" cy="6.8" r="1.7" fill="#fff"/></svg>',
   map: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15 4.5 9 2.4 3 4.6v17l6-2.2 6 2.1 6-2.2v-17zM10 4.7l4 1.4v13.2l-4-1.4zM5 6l3-1.1v13.3l-3 1.1zm14 12-3 1.1V5.8l3-1.1z"/></svg>',
   arrow:
@@ -243,12 +246,12 @@ tour.setCurrentNode = async (nodeId, options, fromLink) => {
 const hud = document.createElement('div');
 hud.className = 'tour-hud psv--capture-event';
 hud.innerHTML = `
-  <button class="tour-hud__nav" data-dir="-1" aria-label="Ambiente anterior">‹</button>
+  <button class="tour-hud__nav" data-dir="-1" aria-label="Ambiente anterior">${ICON.prev}</button>
   <div class="tour-hud__title">
     <span class="tour-hud__count"></span>
     <span class="tour-hud__name"></span>
   </div>
-  <button class="tour-hud__nav" data-dir="1" aria-label="Próximo ambiente">›</button>`;
+  <button class="tour-hud__nav" data-dir="1" aria-label="Próximo ambiente">${ICON.next}</button>`;
 viewer.container.appendChild(hud);
 hud.addEventListener('click', (e) => {
   const btn = e.target.closest('[data-dir]');
@@ -269,7 +272,7 @@ infoCard.className = 'info-card psv--capture-event';
 infoCard.setAttribute('role', 'dialog');
 infoCard.setAttribute('aria-live', 'polite');
 infoCard.innerHTML = `
-  <button class="info-card__close" aria-label="Fechar informação">×</button>
+  <button class="info-card__close" aria-label="Fechar informação">${ICON.close}</button>
   <p class="info-card__area"></p>
   <h2 class="info-card__title"></h2>
   <p class="info-card__text"></p>`;
@@ -306,7 +309,7 @@ mapPanel.setAttribute('aria-label', 'Mapa do percurso');
 mapPanel.innerHTML = `
   <header class="tour-map__head">
     <span>Mapa do percurso</span>
-    <button class="tour-map__close" aria-label="Fechar mapa">×</button>
+    <button class="tour-map__close" aria-label="Fechar mapa">${ICON.close}</button>
   </header>
   ${buildMapSvg()}
   <p class="tour-map__note">Planta esquemática, fora de escala.</p>`;
