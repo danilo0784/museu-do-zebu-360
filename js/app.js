@@ -15,6 +15,8 @@ const escapeHtml = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 /* ---------- ícones ---------- */
+const CAN_HOVER = window.matchMedia('(hover: hover)').matches;
+
 const ICON = {
   info: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><rect x="10.6" y="10" width="2.8" height="8" rx="1.2" fill="#fff"/><circle cx="12" cy="6.8" r="1.7" fill="#fff"/></svg>',
   map: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15 4.5 9 2.4 3 4.6v17l6-2.2 6 2.1 6-2.2v-17zM10 4.7l4 1.4v13.2l-4-1.4zM5 6l3-1.1v13.3l-3 1.1zm14 12-3 1.1V5.8l3-1.1z"/></svg>',
@@ -53,9 +55,9 @@ function buildNode(scene) {
       html: `<span class="hotspot" role="button" aria-label="${escapeHtml(m.title)}">${ICON.info}</span>`,
       size: { width: 38, height: 38 },
       anchor: 'center center',
-      tooltip: { content: escapeHtml(m.title), position: 'top center' },
-      content: `<article class="info-panel"><p class="info-panel__area">${escapeHtml(scene.name)}</p><h2>${escapeHtml(m.title)}</h2><p>${escapeHtml(m.text)}</p></article>`,
-      data: { title: m.title },
+      // no toque não há "passar o mouse": o título já aparece no cartão
+      tooltip: CAN_HOVER ? { content: escapeHtml(m.title), position: 'top center' } : undefined,
+      data: { area: scene.name, title: m.title, text: m.text },
     })),
     data: scene,
   };
@@ -261,6 +263,42 @@ function showMoving(nodeId) {
   hud.querySelector('.tour-hud__name').textContent = `Indo para ${byId[nodeId].name}…`;
 }
 
+/* ---------- cartão do ponto de informação (ⓘ) ---------- */
+const infoCard = document.createElement('aside');
+infoCard.className = 'info-card psv--capture-event';
+infoCard.setAttribute('role', 'dialog');
+infoCard.setAttribute('aria-live', 'polite');
+infoCard.innerHTML = `
+  <button class="info-card__close" aria-label="Fechar informação">×</button>
+  <p class="info-card__area"></p>
+  <h2 class="info-card__title"></h2>
+  <p class="info-card__text"></p>`;
+viewer.container.appendChild(infoCard);
+infoCard.querySelector('.info-card__close').addEventListener('click', () => hideInfo());
+
+function showInfo({ area, title, text }) {
+  infoCard.querySelector('.info-card__area').textContent = area;
+  infoCard.querySelector('.info-card__title').textContent = title;
+  infoCard.querySelector('.info-card__text').textContent = text;
+  infoCard.scrollTop = 0;
+  infoCard.classList.add('is-open');
+  viewer.container.classList.add('info-open');
+}
+function hideInfo() {
+  infoCard.classList.remove('is-open');
+  viewer.container.classList.remove('info-open');
+}
+markers.addEventListener('select-marker', ({ marker }) => {
+  if (marker.data?.text) showInfo(marker.data);
+});
+// toque/clique na foto fora de um ponto fecha o cartão
+viewer.addEventListener('click', ({ data }) => {
+  if (!data.marker) hideInfo();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') hideInfo();
+});
+
 /* ---------- mapa do percurso (planta esquemática) ---------- */
 const mapPanel = document.createElement('aside');
 mapPanel.className = 'tour-map psv--capture-event';
@@ -307,9 +345,9 @@ function buildMapSvg() {
   const rooms = [
     // x, y, w, h, rótulo
     [92, 22, 62, 104, 'Recepção'],
-    [154, 22, 62, 104, 'Base Genética'],
+    [154, 22, 62, 104, 'Base\nGenética'],
     [216, 22, 64, 104, 'Visionários'],
-    [280, 22, 70, 120, 'Linha do Tempo'],
+    [280, 22, 70, 120, 'Linha do\nTempo'],
     [280, 142, 70, 98, 'Mascates'],
     [168, 126, 112, 114, 'O Dono do Olho'],
     [92, 126, 76, 114, 'Geoparque'],
@@ -322,7 +360,7 @@ function buildMapSvg() {
     ${rooms
       .map(
         ([x, y, w, h, label]) =>
-          `<rect x="${x}" y="${y}" width="${w}" height="${h}" class="m-room"/><text x="${x + w / 2}" y="${y + 13}" class="m-label">${label}</text>`,
+          `<rect x="${x}" y="${y}" width="${w}" height="${h}" class="m-room"/><text x="${x + w / 2}" y="${y + 13}" class="m-label">${label.split('\n').map((t, i) => `<tspan x="${x + w / 2}" dy="${i ? 9 : 0}">${t}</tspan>`).join('')}</text>`,
       )
       .join('')}
     <path d="${path}" class="m-path"/>
@@ -354,6 +392,7 @@ const sceneDesc = document.getElementById('scene-desc');
 
 tour.addEventListener('node-changed', ({ node }) => {
   const scene = byId[node.id];
+  hideInfo();
   visited.add(node.id);
   hud.classList.remove('is-moving');
   mapPanel.querySelectorAll('.m-spot.is-target').forEach((el) => el.classList.remove('is-target'));

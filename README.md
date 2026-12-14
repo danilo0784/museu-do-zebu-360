@@ -21,7 +21,7 @@ Site estático: HTML, CSS e JavaScript puros, sem build. Roda direto no GitHub P
   seguinte surge por esmaecimento já virada para a direção do deslocamento (o oposto da seta de
   volta). Para isso funcionar, cada par de ambientes vizinhos precisa ter as duas setas (ida e
   volta) cadastradas em `js/tour-data.js`. Os tempos ficam em `TRANSITION`, no `js/app.js`.
-- **Pontos de informação (ⓘ)** nas peças e nos painéis, que abrem um painel lateral com o texto.
+- **Pontos de informação (ⓘ)** nas peças e nos painéis, que abrem um cartão compacto sobre a foto (fecha no ×, tocando na foto ou com Esc).
 - **Mapa do percurso**: planta esquemática clicável (ícone no canto superior direito; começa fechada) que destaca o
   ambiente atual e os já visitados.
 - **Galeria de miniaturas** dentro do visualizador e grade de ambientes na página.

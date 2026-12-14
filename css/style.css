@@ -227,19 +227,29 @@ h1 { font-size: 30px; line-height: 1.2; margin: 6px 0 30px; color: var(--ink); f
 .viewer .psv-loader-text { font-weight: 700; color: #fff; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6); }
 .viewer .psv-tooltip { background: rgba(0, 40, 85, 0.94); border-radius: 8px; font-size: 14px; padding: 7px 12px; box-shadow: 0 8px 22px -8px rgba(0, 0, 0, 0.6); }
 .viewer .psv-tooltip-arrow { border-color: rgba(0, 40, 85, 0.94) transparent transparent transparent; }
-.viewer .psv-panel { background: #fff; color: var(--text); font-family: var(--font); }
-.viewer .psv-panel-close-button { color: var(--ink); }
 .viewer .psv-gallery { background: rgba(0, 25, 52, 0.9); backdrop-filter: blur(8px); }
 .viewer .psv-gallery-item-thumb { border-radius: 8px; }
 .viewer .psv-gallery-item--active { box-shadow: inset 0 0 0 3px var(--red); border-radius: 8px; }
 .viewer .psv-gallery-item-title { font-size: 13px; font-weight: 700; }
 .viewer .psv-overlay { background: rgba(0, 25, 52, 0.75); }
 
-/* Painel lateral de informação */
-.info-panel { padding: 30px 28px; }
-.info-panel__area { margin: 0 0 6px; font-size: 12px; font-weight: 800; color: var(--red); text-transform: uppercase; letter-spacing: 0.12em; }
-.info-panel h2 { margin: 0 0 12px; font-size: 24px; line-height: 1.2; color: var(--blue); }
-.info-panel p { font-size: 16px; line-height: 1.65; }
+/* Cartão do ponto de informação: discreto, sobre a foto, acima da barra inferior */
+.info-card {
+  position: absolute; z-index: 45; left: 14px; bottom: 66px; width: min(360px, calc(100% - 28px)); max-height: 46%;
+  overflow-y: auto; overscroll-behavior: contain; padding: 14px 40px 14px 16px;
+  background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(10px); color: var(--text);
+  border-radius: 12px; border-left: 4px solid var(--red); box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.6);
+  opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity 0.22s ease, transform 0.22s ease;
+}
+.info-card.is-open { opacity: 1; transform: none; pointer-events: auto; }
+.info-card__area { margin: 0 0 2px; font-size: 10.5px; font-weight: 800; color: var(--red); text-transform: uppercase; letter-spacing: 0.1em; }
+.info-card__title { margin: 0 0 6px; font-size: 16px; line-height: 1.25; color: var(--blue); }
+.info-card__text { margin: 0; font-size: 14px; line-height: 1.5; color: #333; }
+.info-card__close {
+  position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border: 0; border-radius: 50%; cursor: pointer;
+  background: rgba(0, 0, 0, 0.06); color: #444; font-size: 20px; line-height: 1; display: grid; place-items: center; padding-bottom: 2px;
+}
+.info-card__close:hover { background: var(--red); color: #fff; }
 
 /* Pontos de informação */
 .hotspot {
@@ -364,7 +374,7 @@ h1 { font-size: 30px; line-height: 1.2; margin: 6px 0 30px; color: var(--ink); f
 .m-ext { fill: #e6f0dc; stroke: #b7cfa4; stroke-dasharray: 4 3; }
 .m-building { fill: #fff; stroke: var(--blue); stroke-width: 2.5; }
 .m-room { fill: var(--beige); stroke: #c9c6b8; stroke-width: 1; }
-.m-label { font: 700 8.5px var(--font); fill: #6b6758; text-anchor: middle; text-transform: uppercase; letter-spacing: 0.04em; }
+.m-label { font: 700 7.5px var(--font); fill: #6b6758; text-anchor: middle; text-transform: uppercase; letter-spacing: 0.04em; }
 .m-label--ext { fill: #5d7b48; }
 .m-path { fill: none; stroke: var(--blue); stroke-width: 2; stroke-dasharray: 2 4; stroke-linecap: round; opacity: 0.55; }
 .m-spot { cursor: pointer; outline: none; }
@@ -448,11 +458,15 @@ h1 { font-size: 30px; line-height: 1.2; margin: 6px 0 30px; color: var(--ink); f
 @media (max-width: 560px) {
   .container { width: calc(100% - 28px); }
   .scene-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-  .tour-map { top: auto; bottom: 62px; right: 8px; width: min(260px, calc(100% - 16px)); }
+  .tour-map { top: 56px; right: 8px; width: min(260px, calc(100% - 16px)); max-height: calc(100% - 56px - 60px); overflow-y: auto; }
   .tour-hud { top: 8px; left: 8px; max-width: calc(100% - 16px); }
   .tour-hud__nav { width: 30px; height: 30px; }
   .viewer:not(.map-open) .tour-hud { max-width: calc(100% - 16px - 46px); }
   .tour-map-toggle { top: 8px; right: 8px; width: 38px; height: 38px; }
+  .info-card { left: 8px; right: 8px; bottom: 60px; width: auto; max-height: 42%; padding: 12px 38px 12px 14px; }
+  .info-card__title { font-size: 15px; }
+  .info-card__text { font-size: 13.5px; }
+  .hotspot { width: 32px; height: 32px; margin: 3px; }
   .viewer .psv-navbar { padding: 0 12px 0 8px; }
 }
 
