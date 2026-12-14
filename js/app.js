@@ -239,7 +239,7 @@ tour.setCurrentNode = async (nodeId, options, fromLink) => {
 
 /* ---------- barra superior dentro do visualizador (título + anterior/próximo) ---------- */
 const hud = document.createElement('div');
-hud.className = 'tour-hud';
+hud.className = 'tour-hud psv--capture-event';
 hud.innerHTML = `
   <button class="tour-hud__nav" data-dir="-1" aria-label="Ambiente anterior">‹</button>
   <div class="tour-hud__title">
@@ -263,7 +263,7 @@ function showMoving(nodeId) {
 
 /* ---------- mapa do percurso (planta esquemática) ---------- */
 const mapPanel = document.createElement('aside');
-mapPanel.className = 'tour-map';
+mapPanel.className = 'tour-map psv--capture-event';
 mapPanel.setAttribute('aria-label', 'Mapa do percurso');
 mapPanel.innerHTML = `
   <header class="tour-map__head">
@@ -277,7 +277,7 @@ mapPanel.querySelector('.tour-map__close').addEventListener('click', () => toggl
 
 // ícone pequeno para reabrir o mapa (fica visível enquanto o mapa está fechado)
 const mapToggle = document.createElement('button');
-mapToggle.className = 'tour-map-toggle';
+mapToggle.className = 'tour-map-toggle psv--capture-event';
 mapToggle.title = 'Abrir mapa do percurso';
 mapToggle.setAttribute('aria-label', 'Abrir mapa do percurso');
 mapToggle.innerHTML = ICON.map;
