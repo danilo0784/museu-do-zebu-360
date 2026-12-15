@@ -295,7 +295,7 @@ export const SCENES = [
         yaw: -2,
         pitch: 9,
         title: 'Dona Olinda',
-        text: 'Conjunto de troféus, salvas e premiações expostos em homenagem a Dona Olinda.',
+        text: 'Conjunto de troféus, salvas e premiações expostos em homenagem à marca VR.',
       },
     ],
   },

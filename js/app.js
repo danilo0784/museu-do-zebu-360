@@ -5,7 +5,7 @@ import { MarkersPlugin } from '@photo-sphere-viewer/markers-plugin';
 import { GalleryPlugin } from '@photo-sphere-viewer/gallery-plugin';
 import { GyroscopePlugin } from '@photo-sphere-viewer/gyroscope-plugin';
 import { StereoPlugin } from '@photo-sphere-viewer/stereo-plugin';
-import { SCENES, TILE_LEVELS } from './tour-data.js';
+import { SCENES, TILE_LEVELS } from './tour-data.js?v=5';
 
 const EDIT_MODE = new URLSearchParams(location.search).has('editar');
 const byId = Object.fromEntries(SCENES.map((s, i) => [s.id, { ...s, index: i }]));
